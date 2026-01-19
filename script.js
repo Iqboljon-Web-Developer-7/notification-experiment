@@ -106,10 +106,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const title = inputTitle.value;
+        let finalVibratePattern = undefined;
+        const vibrateInput = document.getElementById('vibrate').value;
+        
+        if (vibrateInput) {
+             const parsedPattern = vibrateInput.split(',').map(num => parseInt(num.trim())).filter(num => !isNaN(num));
+             if (parsedPattern.length > 0) {
+                 finalVibratePattern = parsedPattern;
+                 log(`Using vibration pattern: [${finalVibratePattern.join(', ')}]`, 'info');
+             }
+        }
+
         const options = {
             body: inputBody.value,
             icon: document.getElementById('icon').value || undefined, // undefined to use default if empty
             image: document.getElementById('image').value || undefined,
+            vibrate: finalVibratePattern,
             data: {
                 timestamp: Date.now()
             }
